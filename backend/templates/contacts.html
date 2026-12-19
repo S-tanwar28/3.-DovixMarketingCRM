@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts Management | Dovix CRM</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+
+        .contacts-page { padding:28px; }
+
+        .page-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+            margin-bottom:25px;
+        }
+
+        .page-heading h1 {
+            margin:0 0 7px;
+            font-size:25px;
+            color:#171b2d;
+        }
+
+        .page-heading p {
+            margin:0;
+            color:#8990a4;
+            font-size:14px;
+        }
+
+        .contacts-summary {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:18px;
+            margin-bottom:24px;
+        }
+
+        .summary-card {
+            background:#fff;
+            border:1px solid #edf0f5;
+            border-radius:12px;
+            padding:20px;
+        }
+
+        .summary-card span { color:#8990a4; font-size:13px; }
+
+        .summary-card h2 {
+            margin:12px 0 0;
+            font-size:25px;
+            color:#171b2d;
+        }
+
+        .contacts-container {
+            background:#fff;
+            border:1px solid #edf0f5;
+            border-radius:12px;
+            padding:22px;
+        }
+
+        .contacts-toolbar {
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            margin:20px 0;
+        }
+
+        .contacts-toolbar input {
+            flex:1;
+            min-width:220px;
+            padding:11px 13px;
+            border:1px solid #edf0f5;
+            border-radius:8px;
+            outline:none;
+        }
+
+        .contacts-toolbar select {
+            padding:11px 13px;
+            border:1px solid #edf0f5;
+            border-radius:8px;
+            background:#fff;
+            outline:none;
+        }
+
+        .table-wrap { overflow-x:auto; }
+
+        .contacts-table {
+            width:100%;
+            min-width:700px;
+            border-collapse:collapse;
+        }
+
+        .contacts-table th {
+            text-align:left;
+            padding:14px 12px;
+            font-size:12px;
+            color:#8990a4;
+            background:#f8f9fc;
+        }
+
+        .contacts-table td {
+            padding:15px 12px;
+            border-bottom:1px solid #edf0f5;
+            font-size:13px;
+            color:#42485a;
+        }
+
+        .contacts-table tr:last-child td { border-bottom:0; }
+
+        .contact-name {
+            font-weight:600;
+            color:#171b2d;
+        }
+
+        .contact-avatar {
+            width:35px;
+            height:35px;
+            border-radius:50%;
+            background:#f0efff;
+            color:#6258e8;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+            margin-right:9px;
+        }
+
+        .action-btn {
+            border:0;
+            background:#f0efff;
+            color:#6258e8;
+            border-radius:6px;
+            padding:7px 9px;
+            cursor:pointer;
+            margin-right:5px;
+        }
+
+        .delete-btn { background:#fff0f0; color:#e05252; }
+
+        .primary-button {
+            border:0;
+            background:#6258e8;
+            color:white;
+            padding:11px 17px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .primary-button:hover { background:#5147d4; }
+
+        .empty-state {
+            text-align:center;
+            padding:35px;
+            color:#8990a4;
+        }
+
+        .modal-overlay {
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(20,20,40,.45);
+            z-index:1000;
+            align-items:center;
+            justify-content:center;
+            padding:15px;
+        }
+
+        .modal-overlay.show { display:flex; }
+
+        .contact-modal {
+            width:100%;
+            max-width:460px;
+            background:#fff;
+            padding:25px;
+            border-radius:14px;
+            max-height:90vh;
+            overflow-y:auto;
+        }
+
+        .contact-modal h2 {
+            margin:0 0 20px;
+            color:#171b2d;
+        }
+
+        .form-group { margin-bottom:14px; }
+
+        .form-group label {
+            display:block;
+            margin-bottom:7px;
+            font-size:13px;
+            color:#42485a;
+            font-weight:600;
+        }
+
+        .form-group input {
+            width:100%;
+            box-sizing:border-box;
+            padding:11px;
+            border:1px solid #edf0f5;
+            border-radius:8px;
+            outline:none;
+        }
+
+        .modal-actions {
+            display:flex;
+            justify-content:flex-end;
+            gap:10px;
+            margin-top:20px;
+        }
+
+        .secondary-button {
+            padding:10px 16px;
+            border:1px solid #edf0f5;
+            background:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        @media(max-width:700px) {
+            .contacts-page { padding:16px; }
+            .contacts-summary { grid-template-columns:1fr; gap:10px; }
+            .contacts-container { padding:14px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="layers"></i></div>
+            <span>Dovix CRM</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i data-lucide="users"></i> Leads
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="megaphone"></i> Campaigns
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i> Analytics
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="calendar"></i> Calendar
+            </a>
+
+            <a href="contacts.html" class="nav-link active">
+                <i data-lucide="contact"></i> Contacts
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="list-checks"></i> Tasks
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i> Settings
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Contacts Management</h3>
+                <p>Manage your business contacts</p>
+            </div>
+        </header>
+
+        <section class="contacts-page">
+
+            <div class="page-heading">
+                <div>
+                    <h1>All Contacts</h1>
+                    <p>Organize and manage all your business contacts.</p>
+                </div>
+
+                <button class="primary-button" id="addContactBtn">
+                    + Add New Contact
+                </button>
+            </div>
+
+            <div class="contacts-summary">
+                <div class="summary-card">
+                    <span>Total Contacts</span>
+                    <h2 id="totalContacts">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <span>With Email</span>
+                    <h2 id="emailContacts">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <span>With Phone</span>
+                    <h2 id="phoneContacts">0</h2>
+                </div>
+            </div>
+
+            <div class="contacts-container">
+
+                <h3>Contact Directory</h3>
+
+                <div class="contacts-toolbar">
+                    <input
+                        type="search"
+                        id="contactSearch"
+                        placeholder="Search name, email, company..."
+                    >
+
+                    <select id="companyFilter">
+                        <option value="">All Companies</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="contacts-table">
+                        <thead>
+                            <tr>
+                                <th>CONTACT</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>COMPANY</th>
+                                <th>JOB TITLE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="contactsTableBody"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyContacts" style="display:none">
+                        No contacts found. Add your first contact.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Add Contact Modal -->
+
+<div class="modal-overlay" id="contactModal">
+
+    <div class="contact-modal">
+
+        <h2 id="contactModalTitle">Add New Contact</h2>
+
+        <form id="contactForm">
+
+            <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input id="contactName" required placeholder="Enter full name">
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" type="email" required placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+                <label for="contactPhone">Phone</label>
+                <input id="contactPhone" required placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="contactCompany">Company</label>
+                <input id="contactCompany" placeholder="Enter company">
+            </div>
+
+            <div class="form-group">
+                <label for="contactJob">Job Title</label>
+                <input id="contactJob" placeholder="Enter job title">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelContact">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save Contact
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'js/contacts.js' %}"></script>
+
+
+</body>
+</html>

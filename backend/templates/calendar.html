@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar | Dovix CRM</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>Dovix<span class="brand-light">CRM</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Leads</span>
+            </a>
+
+            <a href="campaigns.html" class="nav-link">
+                <i data-lucide="megaphone"></i>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link active">
+                <i data-lucide="calendar-days"></i>
+                <span>Calendar</span>
+            </a>
+        </nav>
+
+        <div class="menu-label">MANAGEMENT</div>
+
+        <nav class="nav-menu">
+            <a href="contacts.html" class="nav-link">
+                <i data-lucide="contact"></i>
+                <span>Contacts</span>
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Tasks</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+            <div class="profile-info">
+                <strong>Admin User</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h2>Calendar</h2>
+                    <p>Manage your meetings and events</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-user">
+                    <div class="profile-avatar">A</div>
+                    <span>Admin User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Heading -->
+        <section class="calendar-heading">
+            <div>
+                <h1>My Calendar</h1>
+                <p>Keep track of your meetings, follow-ups and important events.</p>
+            </div>
+
+            <button class="primary-button" id="addEventBtn">
+                <i data-lucide="plus"></i>
+                Add Event
+            </button>
+        </section>
+
+        <!-- Calendar Layout -->
+        <section class="calendar-layout">
+
+            <!-- Calendar -->
+            <div class="panel calendar-panel">
+
+                <div class="calendar-toolbar">
+                    <div>
+                        <h3 id="calendarMonthYear">December 2026</h3>
+                        <p>Monthly Schedule</p>
+                    </div>
+
+                    <div class="calendar-navigation">
+                        <button class="calendar-nav-btn" id="prevMonth">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <button class="today-button" id="todayBtn">Today</button>
+
+                        <button class="calendar-nav-btn" id="nextMonth">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid">
+
+                    <div class="calendar-weekday">Sun</div>
+                    <div class="calendar-weekday">Mon</div>
+                    <div class="calendar-weekday">Tue</div>
+                    <div class="calendar-weekday">Wed</div>
+                    <div class="calendar-weekday">Thu</div>
+                    <div class="calendar-weekday">Fri</div>
+                    <div class="calendar-weekday">Sat</div>
+
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="panel upcoming-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Upcoming Events</h3>
+                        <p>Your scheduled activities</p>
+                    </div>
+                </div>
+
+                <div class="upcoming-events" id="upcomingEvents">
+
+                    <div class="empty-events">
+                        <i data-lucide="calendar-check"></i>
+                        <p>No upcoming events</p>
+                        <span>Add an event to get started.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Event Modal -->
+        <div class="modal-overlay" id="eventModal">
+
+            <div class="modal">
+
+                <div class="modal-header">
+                    <div>
+                        <h3 id="eventModalTitle">Add New Event</h3>
+                        <p>Enter your event details below.</p>
+                    </div>
+
+                    <button class="icon-button" id="closeEventModal">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <form id="eventForm">
+
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title</label>
+                        <input type="text" id="eventTitle"
+                            placeholder="Enter event title" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="eventDate">Event Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventTime">Event Time</label>
+                            <input type="time" id="eventTime" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" required>
+                            <option value="">Select event type</option>
+                            <option value="Meeting">Meeting</option>
+                            <option value="Follow-up">Follow-up</option>
+                            <option value="Call">Call</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription"
+                            placeholder="Add event details..."></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="secondary-button"
+                            id="cancelEvent">Cancel</button>
+
+                        <button type="submit" class="primary-button">
+                            Save Event
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            © 2026 Dovix CRM. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{% static 'js/calendar.js' %}"></script>
+</body>
+</html>
+

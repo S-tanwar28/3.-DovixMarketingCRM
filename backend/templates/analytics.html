@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Reports | Dovix CRM</title>
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/analytics.css' %}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>Dovix<span class="brand-light">CRM</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+
+            <a href="dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Leads</span>
+            </a>
+
+            <a href="campaigns.html" class="nav-link">
+                <i data-lucide="megaphone"></i>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link active">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <i data-lucide="calendar-days"></i>
+                <span>Calendar</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-label">MANAGEMENT</div>
+
+        <nav class="nav-menu">
+
+            <a href="contacts.html" class="nav-link">
+                <i data-lucide="contact"></i>
+                <span>Contacts</span>
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Tasks</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-info">
+                <strong>Admin User</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h2>Analytics & Reports</h2>
+                    <p>Track your business performance</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-user">
+                    <div class="profile-avatar">A</div>
+                    <span>Admin User</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="analytics-heading">
+
+            <div>
+                <h1>Business Analytics</h1>
+                <p>Monitor leads, contacts and campaign performance.</p>
+            </div>
+
+            <button type="button" class="primary-button" id="exportReport">
+                <i data-lucide="download"></i>
+                Export Report
+            </button>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid analytics-stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Leads</span>
+                    <div class="stat-icon purple">
+                        <i data-lucide="users"></i>
+                    </div>
+                </div>
+                <h2 id="analyticsTotalLeads">0</h2>
+                <p>All registered leads</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Contacts</span>
+                    <div class="stat-icon blue">
+                        <i data-lucide="contact"></i>
+                    </div>
+                </div>
+                <h2 id="analyticsTotalContacts">0</h2>
+                <p>Saved contacts</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Active Campaigns</span>
+                    <div class="stat-icon orange">
+                        <i data-lucide="megaphone"></i>
+                    </div>
+                </div>
+                <h2 id="analyticsActiveCampaigns">0</h2>
+                <p>Currently active</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Completed Tasks</span>
+                    <div class="stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                </div>
+                <h2 id="analyticsCompletedTasks">0</h2>
+                <p>Successfully completed</p>
+            </div>
+
+        </section>
+
+
+        <!-- Charts -->
+        <section class="analytics-charts">
+
+            <div class="panel chart-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Lead Status Overview</h3>
+                        <p>Distribution of your leads</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="leadStatusChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="panel chart-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Campaign Overview</h3>
+                        <p>Campaign status distribution</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="campaignChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Business Performance -->
+        <section class="panel performance-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Business Performance</h3>
+                    <p>Your current CRM activity summary</p>
+                </div>
+            </div>
+
+            <div class="performance-grid">
+
+                <div class="performance-item">
+                    <span>Pending Tasks</span>
+                    <h2 id="analyticsPendingTasks">0</h2>
+                </div>
+
+                <div class="performance-item">
+                    <span>Total Campaign Budget</span>
+                    <h2 id="analyticsCampaignBudget">₹0</h2>
+                </div>
+
+                <div class="performance-item">
+                    <span>Converted Leads</span>
+                    <h2 id="analyticsConvertedLeads">0</h2>
+                </div>
+
+                <div class="performance-item">
+                    <span>Conversion Rate</span>
+                    <h2 id="analyticsConversionRate">0%</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            © 2026 Dovix CRM. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="{% static 'js/analytics.js' %}"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

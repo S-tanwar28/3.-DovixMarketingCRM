@@ -1,0 +1,553 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks Management | Dovix CRM</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f6f7fb;
+            color: #171b2d;
+        }
+
+        .app-container {
+            display: flex !important;
+            min-height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 250px !important;
+            min-width: 250px !important;
+            min-height: 100vh;
+            background: #fff !important;
+            border-right: 1px solid #ececf3;
+            padding: 25px 16px;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 10px 30px;
+        }
+
+        .sidebar-header h2 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 700;
+            color: #171b2d;
+        }
+
+        .sidebar-header h2 span { color: #6258e8; }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            color: #65697b !important;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #f0efff;
+            color: #6258e8 !important;
+        }
+
+        .main-content {
+            flex: 1 !important;
+            min-width: 0;
+            width: calc(100% - 250px);
+        }
+
+        .topbar {
+            height: 70px;
+            background: #fff;
+            border-bottom: 1px solid #ececf3;
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            gap: 16px;
+        }
+
+        #menuToggle {
+            border: 0;
+            background: #f0efff;
+            color: #6258e8;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 19px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .topbar-title { font-size: 16px; font-weight: 600; }
+
+        .tasks-page {
+            padding: 30px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .tasks-header h1 {
+            margin: 0 0 7px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .tasks-header p {
+            margin: 0;
+            color: #85889a;
+            font-size: 14px;
+        }
+
+        .primary-btn {
+            border: 0;
+            border-radius: 8px;
+            background: #6258e8;
+            color: white;
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover { background: #5147d4; }
+
+        .tasks-summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .task-summary-card {
+            background: #fff;
+            border: 1px solid #ededf3;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .task-summary-card p {
+            margin: 0 0 12px;
+            color: #85889a;
+            font-size: 13px;
+        }
+
+        .task-summary-card h2 {
+            margin: 0;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .tasks-panel {
+            background: #fff;
+            border: 1px solid #ededf3;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .tasks-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tasks-toolbar input,
+        .tasks-toolbar select {
+            height: 42px;
+            border: 1px solid #e5e5ed;
+            border-radius: 8px;
+            padding: 0 12px;
+            background: #fff;
+            color: #34374a;
+            font-size: 13px;
+        }
+
+        .tasks-toolbar input { flex: 1; min-width: 190px; }
+        .tasks-toolbar select { min-width: 145px; }
+
+        .tasks-table-wrap { width: 100%; overflow-x: auto; }
+
+        .tasks-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        .tasks-table th {
+            text-align: left;
+            color: #85889a;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 14px 12px;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .tasks-table td {
+            padding: 15px 12px;
+            font-size: 13px;
+            color: #55596b;
+            border-bottom: 1px solid #f0f0f5;
+        }
+
+        .task-title { color: #24273a; font-weight: 600; }
+
+        .task-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .priority-low { background: #eaf7ef; color: #25834b; }
+        .priority-medium { background: #fff5df; color: #a56b00; }
+        .priority-high { background: #ffe9e9; color: #c33b3b; }
+        .status-pending { background: #fff5df; color: #a56b00; }
+        .status-in-progress { background: #eeedff; color: #6258e8; }
+        .status-completed { background: #eaf7ef; color: #25834b; }
+
+        .task-actions { display: flex; gap: 7px; }
+
+        .task-actions button {
+            border: 0;
+            border-radius: 6px;
+            padding: 7px 10px;
+            background: #f0efff;
+            color: #6258e8;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .task-actions .delete-btn {
+            background: #fff0f0;
+            color: #d04444;
+        }
+
+        .empty-tasks {
+            display: none;
+            text-align: center;
+            padding: 35px 12px;
+            color: #85889a;
+            font-size: 14px;
+        }
+
+        .task-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(20, 20, 40, .5);
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .task-modal.show { display: flex; }
+
+        .task-modal-content {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .task-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .task-modal-header h2 { margin: 0; font-size: 20px; }
+
+        .modal-close {
+            border: 0;
+            background: transparent;
+            font-size: 25px;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .task-form-group { margin-bottom: 15px; }
+
+        .task-form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #424558;
+        }
+
+        .task-form-group input,
+        .task-form-group textarea,
+        .task-form-group select {
+            width: 100%;
+            border: 1px solid #e2e2eb;
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        .task-form-group textarea { min-height: 85px; resize: vertical; }
+
+        .task-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .secondary-btn {
+            border: 1px solid #e2e2eb;
+            background: #fff;
+            color: #55596b;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .task-message { color: #c33b3b; font-size: 13px; margin-bottom: 12px; }
+
+        @media (max-width: 900px) {
+            .tasks-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                transform: translateX(-100%);
+                transition: transform .25s ease;
+                box-shadow: 5px 0 20px rgba(0,0,0,.06);
+            }
+
+            .sidebar.active { transform: translateX(0); }
+            .main-content { width: 100%; }
+            #menuToggle { display: block; }
+            .topbar { padding: 0 16px; }
+            .tasks-page { padding: 20px 15px; }
+            .tasks-header h1 { font-size: 23px; }
+            .tasks-panel { padding: 15px; }
+        }
+
+        @media (max-width: 420px) {
+            .tasks-summary { gap: 10px; }
+            .task-summary-card { padding: 14px; }
+            .task-summary-card h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Dovix<span>CRM</span></h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/leads/">Leads</a>
+            <a href="/contacts/">Contacts</a>
+            <a href="/campaigns/">Campaigns</a>
+            <a href="/tasks/" class="active">Tasks</a>
+            <a href="/analytics/">Analytics</a>
+            <a href="/calendar/">Calendar</a>
+            <a href="/settings/">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button type="button" id="menuToggle">☰</button>
+            <div class="topbar-title">Tasks Management</div>
+        </header>
+
+        <section class="tasks-page">
+
+            <div class="tasks-header">
+                <div>
+                    <h1>Tasks Management</h1>
+                    <p>Manage and track all your team's tasks.</p>
+                </div>
+                <button type="button" class="primary-btn" id="addTaskBtn">
+                    + Add New Task
+                </button>
+            </div>
+
+            <div class="tasks-summary">
+                <div class="task-summary-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+                <div class="task-summary-card">
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+                <div class="task-summary-card">
+                    <p>In Progress</p>
+                    <h2 id="progressTasks">0</h2>
+                </div>
+                <div class="task-summary-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="tasks-panel">
+                <div class="tasks-toolbar">
+                    <input type="search" id="taskSearch" placeholder="Search tasks...">
+
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="tasks-table-wrap">
+                    <table class="tasks-table">
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Assigned To</th>
+                                <th>Due Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTableBody"></tbody>
+                    </table>
+
+                    <div class="empty-tasks" id="emptyTasks">
+                        No tasks found. Click Add New Task to create one.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="task-modal" id="taskModal">
+    <div class="task-modal-content">
+
+        <div class="task-modal-header">
+            <h2 id="taskModalTitle">Add New Task</h2>
+            <button type="button" class="modal-close" id="closeTaskModal">&times;</button>
+        </div>
+
+        <div id="taskMessage" class="task-message"></div>
+
+        <form id="taskForm">
+            {% csrf_token %}
+
+            <div class="task-form-group">
+                <label for="taskTitle">Task Title</label>
+                <input id="taskTitle" type="text" required placeholder="Enter task title">
+            </div>
+
+            <div class="task-form-group">
+                <label for="taskDescription">Description</label>
+                <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+            </div>
+
+            <div class="task-form-group">
+                <label for="assignedTo">Assigned To</label>
+                <input id="assignedTo" type="text" placeholder="Enter team member name">
+            </div>
+
+            <div class="task-form-group">
+                <label for="dueDate">Due Date</label>
+                <input id="dueDate" type="date">
+            </div>
+
+            <div class="task-form-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="task-form-group">
+                <label for="taskStatus">Status</label>
+                <select id="taskStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="task-form-actions">
+                <button type="button" class="secondary-btn" id="cancelTask">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveTaskBtn">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'js/tasks.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+    });
+});
+</script>
+
+</body>
+</html>

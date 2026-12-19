@@ -1,0 +1,279 @@
+
+/* DOVIX CRM CAMPAIGNS PAGE */
+/* Original dashboard sidebar styles are inherited from dashboard.css */
+
+/* Campaign Statistics */
+.campaign-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 20px;
+}
+
+.campaign-stat-card {
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 15px rgba(30, 35, 60, .025);
+}
+
+.campaign-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #8990a4;
+    font-size: 12px;
+}
+
+.campaign-stat-top i {
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+    border-radius: 10px;
+    background: #f0efff;
+    color: #6258e8;
+}
+
+.campaign-stat-card h2 {
+    color: #171b2d;
+    font-size: 27px;
+    margin: 15px 0 6px;
+}
+
+.campaign-stat-card p {
+    color: #8990a4;
+    font-size: 11px;
+}
+
+/* Campaign Panel */
+.campaign-panel {
+    margin-bottom: 20px;
+}
+
+.campaign-heading {
+    margin-bottom: 18px;
+}
+
+/* Toolbar */
+.campaign-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.campaign-search {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
+
+.campaign-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    color: #9295a3;
+}
+
+.campaign-search input,
+.campaign-toolbar select {
+    height: 42px;
+    border: 1px solid #e5e5ed;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    color: #4c5060;
+    font-size: 12px;
+}
+
+.campaign-search input {
+    width: 100%;
+    padding: 0 13px 0 40px;
+}
+
+.campaign-toolbar select {
+    min-width: 155px;
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+.campaign-search input:focus,
+.campaign-toolbar select:focus {
+    border-color: #6258e8;
+    box-shadow: 0 0 0 3px rgba(98, 88, 232, .09);
+}
+
+/* Table */
+.campaign-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.campaign-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.campaign-table th {
+    background: #f7f8fc;
+    color: #9295a3;
+    font-size: 10px;
+    letter-spacing: .6px;
+    font-weight: 600;
+    padding: 14px 12px;
+}
+
+.campaign-table td {
+    border-bottom: 1px solid #f0f0f4;
+    padding: 15px 12px;
+    font-size: 11px;
+    color: #686c7b;
+}
+
+.campaign-empty {
+    text-align: center;
+    color: #8990a4;
+    padding: 25px;
+    font-size: 12px;
+}
+
+/* Status */
+.status-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-active {
+    color: #258c60;
+    background: #eaf8f0;
+}
+
+.status-completed {
+    color: #6258e8;
+    background: #f0efff;
+}
+
+.status-draft {
+    color: #b47a26;
+    background: #fff5e5;
+}
+
+/* Actions */
+.action-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 10px;
+    margin-right: 5px;
+    cursor: pointer;
+    color: #6258e8;
+    background: #f0efff;
+}
+
+.delete-btn {
+    color: #d34b68;
+    background: #fff0f1;
+}
+
+/* Modal */
+.campaign-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.18);
+}
+
+#campaignForm {
+    display: grid;
+    gap: 9px;
+}
+
+#campaignForm label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #55596a;
+    margin-top: 5px;
+}
+
+#campaignForm input,
+#campaignForm select {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #e5e5ed;
+    border-radius: 8px;
+    padding: 0 12px;
+    outline: none;
+    background: white;
+    font-size: 12px;
+}
+
+#campaignForm input:focus,
+#campaignForm select:focus {
+    border-color: #6258e8;
+    box-shadow: 0 0 0 3px rgba(98, 88, 232, .09);
+}
+
+.campaign-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .campaign-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .campaign-stats {
+        gap: 10px;
+    }
+
+    .campaign-stat-card {
+        padding: 14px;
+    }
+
+    .campaign-stat-card h2 {
+        font-size: 22px;
+    }
+
+    .campaign-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .campaign-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .campaign-heading {
+        flex-direction: column;
+    }
+
+    .campaign-toolbar {
+        align-items: stretch;
+    }
+
+    .campaign-search,
+    .campaign-toolbar select {
+        width: 100%;
+        min-width: 100%;
+    }
+}

@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Dovix CRM</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>Dovix<span class="brand-light">CRM</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Leads</span>
+            </a>
+
+            <a href="campaigns.html" class="nav-link">
+                <i data-lucide="megaphone"></i>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <i data-lucide="calendar-days"></i>
+                <span>Calendar</span>
+            </a>
+        </nav>
+
+        <div class="menu-label">MANAGEMENT</div>
+
+        <nav class="nav-menu">
+            <a href="contacts.html" class="nav-link">
+                <i data-lucide="contact"></i>
+                <span>Contacts</span>
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i data-lucide="list-checks"></i>
+                <span>Tasks</span>
+            </a>
+
+            <a href="settings.html" class="nav-link active">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+            <div class="profile-info">
+                <strong>Admin User</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Settings & Profile</h1>
+                    <p>Manage your account and preferences</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Overview -->
+        <section class="settings-profile-card">
+
+            <div class="settings-profile-avatar" id="profileAvatar">A</div>
+
+            <div class="settings-profile-details">
+                <h2 id="profileDisplayName">Admin User</h2>
+                <p id="profileDisplayEmail">admin@dovixcrm.com</p>
+                <span class="settings-role-badge">Administrator</span>
+            </div>
+
+            <div class="settings-account-status">
+                <span class="status-dot"></span>
+                Active Account
+            </div>
+
+        </section>
+
+        <div class="settings-grid">
+
+            <!-- Personal Information -->
+            <section class="settings-card">
+
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Update your personal account details</p>
+                    </div>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="settings-form-grid">
+
+                        <div class="settings-field">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter email address" required>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter phone number">
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="role">Role</label>
+                            <input type="text" id="role" value="Administrator" placeholder="Enter your role">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="settings-primary-btn">
+                        <i data-lucide="save"></i>
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Notification Preferences -->
+            <section class="settings-card">
+
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">
+                        <i data-lucide="bell"></i>
+                    </div>
+
+                    <div>
+                        <h2>Notifications</h2>
+                        <p>Manage your notification preferences</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <h3>Email Notifications</h3>
+                        <p>Receive important updates through email</p>
+                    </div>
+                    <label class="settings-switch">
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <span class="settings-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <h3>Task Reminders</h3>
+                        <p>Get reminders for pending tasks</p>
+                    </div>
+                    <label class="settings-switch">
+                        <input type="checkbox" id="taskNotifications" checked>
+                        <span class="settings-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <h3>Campaign Updates</h3>
+                        <p>Receive campaign activity updates</p>
+                    </div>
+                    <label class="settings-switch">
+                        <input type="checkbox" id="campaignNotifications" checked>
+                        <span class="settings-slider"></span>
+                    </label>
+                </div>
+
+                <button type="button" class="settings-primary-btn" id="savePreferences">
+                    <i data-lucide="save"></i>
+                    Save Preferences
+                </button>
+
+            </section>
+
+            <!-- Security -->
+            <section class="settings-card">
+
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h2>Security</h2>
+                        <p>Manage your account security</p>
+                    </div>
+                </div>
+
+                <div class="settings-security-info">
+                    <div class="settings-security-icon">
+                        <i data-lucide="lock-keyhole"></i>
+                    </div>
+
+                    <div>
+                        <h3>Password Management</h3>
+                        <p>Password updates will be enabled after backend authentication is connected.</p>
+                    </div>
+                </div>
+
+                <button type="button" class="settings-secondary-btn" id="passwordInfoBtn">
+                    Change Password
+                </button>
+
+            </section>
+
+            <!-- Appearance -->
+            <section class="settings-card">
+
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">
+                        <i data-lucide="palette"></i>
+                    </div>
+
+                    <div>
+                        <h2>Appearance</h2>
+                        <p>Your application display preferences</p>
+                    </div>
+                </div>
+
+                <div class="settings-theme-preview">
+                    <div class="theme-preview-sidebar"></div>
+                    <div class="theme-preview-content">
+                        <div class="theme-preview-header"></div>
+                        <div class="theme-preview-line"></div>
+                        <div class="theme-preview-boxes">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-theme-info">
+                    <div>
+                        <h3>Default Purple Theme</h3>
+                        <p>Your current Dovix CRM appearance</p>
+                    </div>
+                    <span class="settings-theme-badge">Active</span>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="settings-footer">
+            © 2026 Dovix CRM. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="settings.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

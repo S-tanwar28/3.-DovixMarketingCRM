@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dovix CRM | Campaign Management</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="campaigns.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>Dovix<span class="brand-light">CRM</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+
+            <a href="dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Leads</span>
+            </a>
+
+            <a href="campaigns.html" class="nav-link active">
+                <i data-lucide="target"></i>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <i data-lucide="chart-no-axes-column"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <i data-lucide="calendar-days"></i>
+                <span>Calendar</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-label">MANAGEMENT</div>
+
+        <nav class="nav-menu">
+
+            <a href="contacts.html" class="nav-link">
+                <i data-lucide="user-round"></i>
+                <span>Contacts</span>
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Tasks</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">ST</div>
+
+            <div>
+                <strong>Admin User</strong>
+                <small>Administrator</small>
+            </div>
+
+            <i data-lucide="chevron-down"></i>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="icon-button menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Campaign Management</h1>
+                    <p>Manage and track your marketing campaigns.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-button" type="button">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="top-user">
+                    <div class="profile-avatar">ST</div>
+
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CAMPAIGN STATISTICS -->
+        <section class="campaign-stats">
+
+            <article class="campaign-stat-card">
+
+                <div class="campaign-stat-top">
+                    <span>Total Campaigns</span>
+                    <i data-lucide="target"></i>
+                </div>
+
+                <h2 id="totalCampaigns">0</h2>
+                <p>All marketing campaigns</p>
+
+            </article>
+
+
+            <article class="campaign-stat-card">
+
+                <div class="campaign-stat-top">
+                    <span>Active Campaigns</span>
+                    <i data-lucide="activity"></i>
+                </div>
+
+                <h2 id="activeCampaigns">0</h2>
+                <p>Currently running</p>
+
+            </article>
+
+
+            <article class="campaign-stat-card">
+
+                <div class="campaign-stat-top">
+                    <span>Completed</span>
+                    <i data-lucide="badge-check"></i>
+                </div>
+
+                <h2 id="completedCampaigns">0</h2>
+                <p>Successfully completed</p>
+
+            </article>
+
+
+            <article class="campaign-stat-card">
+
+                <div class="campaign-stat-top">
+                    <span>Total Budget</span>
+                    <i data-lucide="wallet"></i>
+                </div>
+
+                <h2 id="totalBudget">₹0</h2>
+                <p>Combined campaign budget</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- CAMPAIGN TABLE -->
+        <section class="panel campaign-panel">
+
+            <div class="panel-heading campaign-heading">
+
+                <div>
+                    <h3>All Campaigns</h3>
+                    <p>Manage and monitor your campaigns</p>
+                </div>
+
+                <button
+                    id="addCampaignBtn"
+                    class="primary-button"
+                    type="button"
+                >
+                    <i data-lucide="plus"></i>
+                    Create Campaign
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="campaign-toolbar">
+
+                <div class="campaign-search">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        id="campaignSearch"
+                        placeholder="Search campaigns..."
+                    >
+                </div>
+
+                <select id="campaignStatusFilter">
+                    <option value="All">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Draft">Draft</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="campaign-table-wrap">
+
+                <table class="campaign-table">
+
+                    <thead>
+                        <tr>
+                            <th>CAMPAIGN NAME</th>
+                            <th>TYPE</th>
+                            <th>BUDGET</th>
+                            <th>START DATE</th>
+                            <th>END DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="campaignTableBody"></tbody>
+
+                </table>
+
+                <p id="emptyCampaigns" class="campaign-empty">
+                    No campaigns found. Create your first campaign.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            © 2026 DovixMarketingCRM. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE / EDIT CAMPAIGN MODAL -->
+<div class="modal-overlay" id="campaignModal">
+
+    <div class="campaign-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="campaignModalTitle">Create Campaign</h2>
+                <p>Enter your campaign details below.</p>
+            </div>
+
+            <button
+                class="icon-button"
+                id="closeCampaignModal"
+                type="button"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <form id="campaignForm">
+
+            <label for="campaignName">Campaign Name</label>
+
+            <input
+                type="text"
+                id="campaignName"
+                placeholder="Enter campaign name"
+                required
+            >
+
+
+            <label for="campaignType">Campaign Type</label>
+
+            <select id="campaignType" required>
+                <option value="">Select Type</option>
+                <option value="Email Marketing">Email Marketing</option>
+                <option value="Social Media">Social Media</option>
+                <option value="Google Ads">Google Ads</option>
+                <option value="SEO">SEO</option>
+                <option value="Other">Other</option>
+            </select>
+
+
+            <label for="campaignBudget">Campaign Budget (₹)</label>
+
+            <input
+                type="number"
+                id="campaignBudget"
+                min="0"
+                placeholder="Enter budget"
+                required
+            >
+
+
+            <label for="campaignStartDate">Start Date</label>
+
+            <input
+                type="date"
+                id="campaignStartDate"
+                required
+            >
+
+
+            <label for="campaignEndDate">End Date</label>
+
+            <input
+                type="date"
+                id="campaignEndDate"
+                required
+            >
+
+
+            <label for="campaignStatus">Campaign Status</label>
+
+            <select id="campaignStatus" required>
+                <option value="Draft">Draft</option>
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+
+            <div class="campaign-modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelCampaign"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save Campaign
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="campaigns.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

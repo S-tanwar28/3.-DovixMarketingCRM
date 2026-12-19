@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DovixMarketingCRM | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>Dovix<span class="brand-light">CRM</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+
+            <a href="leads.html" class="nav-link">
+                <i data-lucide="users"></i> Leads
+            </a>
+
+            <a href="campaigns.html" class="nav-link">
+                <i data-lucide="target"></i> Campaigns
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <i data-lucide="chart-no-axes-column"></i> Analytics
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <i data-lucide="calendar-days"></i> Calendar
+            </a>
+        </nav>
+
+        <div class="menu-label">MANAGEMENT</div>
+
+        <nav class="nav-menu">
+            <a href="contacts.html" class="nav-link">
+                <i data-lucide="user-round"></i> Contacts
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i> Tasks
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i data-lucide="settings"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">ST</div>
+            <div>
+                <strong>Admin User</strong>
+                <small>Administrator</small>
+            </div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button menu-toggle" id="menuToggle" type="button">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening with your business.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button" type="button" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-user">
+                    <div class="profile-avatar">ST</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Leads</span>
+                    <span class="stat-icon pink">
+                        <i data-lucide="users"></i>
+                    </span>
+                </div>
+                <h2 id="totalLeads">04</h2>
+                <p class="stat-note">Leads in your dashboard</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>New Leads</span>
+                    <span class="stat-icon purple">
+                        <i data-lucide="user-plus"></i>
+                    </span>
+                </div>
+                <h2 id="newLeads">02</h2>
+                <p class="stat-note">Waiting for follow-up</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Qualified Leads</span>
+                    <span class="stat-icon green">
+                        <i data-lucide="badge-check"></i>
+                    </span>
+                </div>
+                <h2 id="qualifiedLeads">01</h2>
+                <p class="stat-note">Potential customers</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Lead Value</span>
+                    <span class="stat-icon orange">
+                        <i data-lucide="wallet"></i>
+                    </span>
+                </div>
+                <h2>₹2.12L</h2>
+                <p class="stat-note">Sample dashboard value</p>
+            </article>
+
+        </section>
+
+        <!-- Overview -->
+        <section class="overview-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Lead Overview</h3>
+                        <p>Your lead performance at a glance</p>
+                    </div>
+                    <span class="period-label">This year</span>
+                </div>
+
+                <div class="chart-placeholder">
+                    <div class="chart-y-labels">
+                        <span>100</span>
+                        <span>75</span>
+                        <span>50</span>
+                        <span>25</span>
+                        <span>0</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="chart-grid-lines">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+
+                        <svg viewBox="0 0 600 210"
+                             preserveAspectRatio="none"
+                             role="img"
+                             aria-label="Sample lead overview chart">
+
+                            <defs>
+                                <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#e83e8c" stop-opacity=".25"/>
+                                    <stop offset="100%" stop-color="#e83e8c" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+
+                            <path d="M0 160 C55 145 65 115 110 130 S180 95 220 112 S285 55 330 80 S395 45 440 68 S520 25 600 35 L600 210 L0 210Z"
+                                  fill="url(#chartFill)"/>
+
+                            <path d="M0 160 C55 145 65 115 110 130 S180 95 220 112 S285 55 330 80 S395 45 440 68 S520 25 600 35"
+                                  fill="none"
+                                  stroke="#e83e8c"
+                                  stroke-width="3"
+                                  vector-effect="non-scaling-stroke"/>
+                        </svg>
+
+                        <div class="chart-months">
+                            <span>Jan</span><span>Feb</span><span>Mar</span>
+                            <span>Apr</span><span>May</span><span>Jun</span>
+                            <span>Jul</span><span>Aug</span><span>Sep</span>
+                            <span>Oct</span><span>Nov</span><span>Dec</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel source-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Lead Sources</h3>
+                        <p>Where your leads come from</p>
+                    </div>
+                </div>
+
+                <div class="source-item">
+                    <div><span class="source-dot website"></span> Website</div>
+                    <strong>35%</strong>
+                </div>
+                <div class="source-bar"><span style="width:35%"></span></div>
+
+                <div class="source-item">
+                    <div><span class="source-dot facebook"></span> Facebook</div>
+                    <strong>25%</strong>
+                </div>
+                <div class="source-bar"><span style="width:25%"></span></div>
+
+                <div class="source-item">
+                    <div><span class="source-dot instagram"></span> Instagram</div>
+                    <strong>20%</strong>
+                </div>
+                <div class="source-bar"><span style="width:20%"></span></div>
+
+                <div class="source-item">
+                    <div><span class="source-dot referral"></span> Referral</div>
+                    <strong>20%</strong>
+                </div>
+                <div class="source-bar"><span style="width:20%"></span></div>
+            </article>
+
+        </section>
+
+        <!-- Recent Leads -->
+        <section class="panel leads-panel" id="leads">
+
+            <div class="panel-heading leads-heading">
+                <div>
+                    <h3>Recent Leads</h3>
+                    <p>Manage and track your potential customers</p>
+                </div>
+
+                <button class="primary-button" id="addLead" type="button">
+                    <i data-lucide="plus"></i> Add New Lead
+                </button>
+            </div>
+
+            <div class="leads-toolbar">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="searchLead"
+                           placeholder="Search name, email, company or phone...">
+                </div>
+
+                <select id="filterStatus" aria-label="Filter by status">
+                    <option value="">All Statuses</option>
+                    <option value="New">New</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Qualified">Qualified</option>
+                    <option value="In Progress">In Progress</option>
+                </select>
+
+                <select id="filterSource" aria-label="Filter by source">
+                    <option value="">All Sources</option>
+                    <option value="Website">Website</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrap">
+                <table class="leads-table">
+                    <thead>
+                        <tr>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>COMPANY</th>
+                            <th>STATUS</th>
+                            <th>VALUE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leadsTableBody">
+
+                        <tr>
+                            <td>
+                                <div class="person">
+                                    <span class="person-avatar a1">RK</span>
+                                    <strong>Rahul Kumar</strong>
+                                </div>
+                            </td>
+                            <td>rahul@example.com</td>
+                            <td>Tech Solutions</td>
+                            <td><span class="status new">New</span></td>
+                            <td>₹45,000</td>
+                            <td><span class="demo-action">Demo</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="person">
+                                    <span class="person-avatar a2">PS</span>
+                                    <strong>Priya Sharma</strong>
+                                </div>
+                            </td>
+                            <td>priya@example.com</td>
+                            <td>Digital Works</td>
+                            <td><span class="status progress">In Progress</span></td>
+                            <td>₹72,000</td>
+                            <td><span class="demo-action">Demo</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="person">
+                                    <span class="person-avatar a3">AM</span>
+                                    <strong>Amit Mehta</strong>
+                                </div>
+                            </td>
+                            <td>amit@example.com</td>
+                            <td>Creative Studio</td>
+                            <td><span class="status qualified">Qualified</span></td>
+                            <td>₹38,500</td>
+                            <td><span class="demo-action">Demo</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="person">
+                                    <span class="person-avatar a4">NS</span>
+                                    <strong>Neha Singh</strong>
+                                </div>
+                            </td>
+                            <td>neha@example.com</td>
+                            <td>Bright Media</td>
+                            <td><span class="status new">New</span></td>
+                            <td>₹56,000</td>
+                            <td><span class="demo-action">Demo</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="leadCountLabel">Showing leads</span>
+                <span>Demo rows are sample records</span>
+            </div>
+
+        </section>
+
+        <!-- Bottom Sections -->
+        <section class="bottom-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p>Latest updates from your team</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-icon pink">
+                        <i data-lucide="user-plus"></i>
+                    </span>
+                    <div>
+                        <strong>New lead added</strong>
+                        <p>A new lead was added to the CRM</p>
+                        <small>Recently</small>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-icon green">
+                        <i data-lucide="check"></i>
+                    </span>
+                    <div>
+                        <strong>Lead qualified</strong>
+                        <p>A lead moved to qualified status</p>
+                        <small>Recently</small>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-icon purple">
+                        <i data-lucide="phone"></i>
+                    </span>
+                    <div>
+                        <strong>Follow-up reminder</strong>
+                        <p>Remember to contact your leads</p>
+                        <small>Today</small>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>My Tasks</h3>
+                        <p>Things to do today</p>
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <span class="task-check"></span>
+                    <div>
+                        <strong>Follow up with new leads</strong>
+                        <small>Priority: High</small>
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <span class="task-check"></span>
+                    <div>
+                        <strong>Review campaign performance</strong>
+                        <small>Priority: Medium</small>
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <span class="task-check"></span>
+                    <div>
+                        <strong>Update lead information</strong>
+                        <small>Priority: Low</small>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 DovixMarketingCRM. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- Add Lead Modal -->
+<div class="modal-overlay" id="leadModal">
+
+    <div class="lead-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Add New Lead</h2>
+                <p>Enter the details of your new lead below.</p>
+            </div>
+
+            <button class="icon-button" id="closeLeadModal"
+                    type="button" aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="leadForm">
+
+            <label for="leadName">Full Name</label>
+            <input type="text" id="leadName"
+                   placeholder="Enter full name" required>
+
+            <label for="leadEmail">Email Address</label>
+            <input type="email" id="leadEmail"
+                   placeholder="Enter email address" required>
+
+            <label for="leadPhone">Phone Number</label>
+            <input type="tel" id="leadPhone"
+                   placeholder="Enter phone number">
+
+            <label for="leadCompany">Company</label>
+            <input type="text" id="leadCompany"
+                   placeholder="Enter company name">
+
+            <label for="leadSource">Lead Source</label>
+            <select id="leadSource" required>
+                <option value="Website">Website</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Referral">Referral</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="leadStatus">Lead Status</label>
+            <select id="leadStatus" required>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+            </select>
+
+            <div class="modal-actions">
+                <button class="secondary-button" id="cancelLead" type="button">
+                    Cancel
+                </button>
+
+                <button class="primary-button" type="submit">
+                    Save Lead
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+
+</body>
+</html>

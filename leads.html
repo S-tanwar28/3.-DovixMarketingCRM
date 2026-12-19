@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads Management | Dovix Marketing CRM</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .leads-page { padding: 28px; }
+        .page-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:25px; flex-wrap:wrap; }
+        .page-heading h1 { font-size:25px; margin:0 0 7px; color:#171b2d; }
+        .page-heading p { margin:0; color:#8990a4; font-size:14px; }
+        .leads-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-bottom:24px; }
+        .summary-card { background:#fff; border:1px solid #edf0f5; border-radius:12px; padding:20px; }
+        .summary-card span { color:#8990a4; font-size:13px; }
+        .summary-card h2 { margin:12px 0 0; font-size:25px; color:#171b2d; }
+        .leads-container { background:#fff; border:1px solid #edf0f5; border-radius:12px; padding:22px; }
+        .leads-toolbar { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0; }
+        .leads-toolbar input, .leads-toolbar select { padding:11px 13px; border:1px solid #edf0f5; border-radius:8px; background:#fff; color:#333; outline:none; min-width:160px; }
+        .leads-toolbar input { flex:1; min-width:220px; }
+        .table-wrap { width:100%; overflow-x:auto; }
+        .leads-table { width:100%; border-collapse:collapse; min-width:750px; }
+        .leads-table th { text-align:left; padding:14px 12px; font-size:12px; color:#8990a4; background:#f8f9fc; }
+        .leads-table td { padding:15px 12px; border-bottom:1px solid #edf0f5; font-size:13px; color:#42485a; }
+        .leads-table tr:last-child td { border-bottom:0; }
+        .lead-person { font-weight:600; color:#171b2d; }
+        .status-pill { display:inline-block; padding:5px 10px; border-radius:20px; font-size:11px; font-weight:600; background:#f0efff; color:#6258e8; }
+        .status-contacted { background:#e9f5ff; color:#2783c7; }
+        .status-qualified { background:#e8f8ef; color:#21965a; }
+        .status-progress { background:#fff3e5; color:#d88924; }
+        .action-btn { border:0; background:#f0efff; color:#6258e8; border-radius:6px; padding:7px 9px; cursor:pointer; margin-right:5px; }
+        .delete-btn { background:#fff0f0; color:#e05252; }
+        .empty-state { text-align:center; padding:35px; color:#8990a4; }
+        .primary-button { border:0; background:#6258e8; color:white; padding:11px 17px; border-radius:8px; cursor:pointer; font-weight:600; }
+        .primary-button:hover { background:#5147d4; }
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(20,20,40,.45); z-index:1000; align-items:center; justify-content:center; padding:15px; }
+        .modal-overlay.show { display:flex; }
+        .lead-modal { width:100%; max-width:480px; background:#fff; padding:25px; border-radius:14px; }
+        .lead-modal h2 { margin:0 0 20px; color:#171b2d; }
+        .form-group { margin-bottom:14px; }
+        .form-group label { display:block; margin-bottom:7px; font-size:13px; color:#42485a; font-weight:600; }
+        .form-group input, .form-group select { width:100%; box-sizing:border-box; padding:11px; border:1px solid #edf0f5; border-radius:8px; outline:none; }
+        .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
+        .secondary-button { padding:10px 16px; border:1px solid #edf0f5; background:white; border-radius:8px; cursor:pointer; }
+        @media(max-width:900px) { .leads-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(max-width:600px) { .leads-page { padding:16px; } .leads-summary { grid-template-columns:1fr 1fr; gap:10px; } .summary-card { padding:14px; } .summary-card h2 { font-size:21px; } .leads-container { padding:14px; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i data-lucide="layers"></i></div>
+                <span>Dovix CRM</span>
+            </div>
+            <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <a href="leads.html" class="nav-link active"><i data-lucide="users"></i> Leads</a>
+    <a href="campaigns.html" class="nav-link"><i data-lucide="megaphone"></i> Campaigns</a>
+    <a href="analytics.html" class="nav-link"><i data-lucide="chart-no-axes-combined"></i> Analytics</a>
+    <a href="calendar.html" class="nav-link"><i data-lucide="calendar"></i> Calendar</a>
+    <a href="contacts.html" class="nav-link"><i data-lucide="contact"></i> Contacts</a>
+    <a href="tasks.html" class="nav-link"><i data-lucide="list-checks"></i> Tasks</a>
+    <a href="settings.html" class="nav-link"><i data-lucide="settings"></i> Settings</a>
+</nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+    </button>
+
+    <div>
+        <h3>Leads Management</h3>
+        <p>Manage and track all your leads</p>
+    </div>
+</header>
+
+            <section class="leads-page">
+                <div class="page-heading">
+                    <div>
+                        <h1>All Leads</h1>
+                        <p>View, add and manage your business leads in one place.</p>
+                    </div>
+                    <button class="primary-button" id="addLeadBtn">
+                        <i data-lucide="plus" style="width:16px;vertical-align:middle"></i> Add New Lead
+                    </button>
+                </div>
+
+                <div class="leads-summary">
+                    <div class="summary-card"><span>Total Leads</span><h2 id="totalCount">0</h2></div>
+                    <div class="summary-card"><span>New Leads</span><h2 id="newCount">0</h2></div>
+                    <div class="summary-card"><span>Contacted</span><h2 id="contactedCount">0</h2></div>
+                    <div class="summary-card"><span>Qualified</span><h2 id="qualifiedCount">0</h2></div>
+                </div>
+
+                <div class="leads-container">
+                    <h3>Lead Directory</h3>
+                    <div class="leads-toolbar">
+                        <input type="search" id="leadSearch" placeholder="Search name, email, company...">
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option>New</option>
+                            <option>Contacted</option>
+                            <option>Qualified</option>
+                            <option>In Progress</option>
+                        </select>
+                        <select id="sourceFilter">
+                            <option value="">All Sources</option>
+                            <option>Website</option>
+                            <option>Facebook</option>
+                            <option>Instagram</option>
+                            <option>LinkedIn</option>
+                            <option>Referral</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="leads-table">
+                            <thead>
+                                <tr>
+                                    <th>NAME</th><th>EMAIL</th><th>PHONE</th><th>COMPANY</th><th>SOURCE</th><th>STATUS</th><th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadsTableBody"></tbody>
+                        </table>
+                        <div class="empty-state" id="emptyState" style="display:none">No leads found. Add your first lead to get started.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="leadModal">
+        <div class="lead-modal">
+            <h2 id="modalTitle">Add New Lead</h2>
+            <form id="leadForm">
+                <div class="form-group"><label for="leadName">Full Name</label><input id="leadName" required placeholder="Enter full name"></div>
+                <div class="form-group"><label for="leadEmail">Email</label><input id="leadEmail" type="email" required placeholder="Enter email"></div>
+                <div class="form-group"><label for="leadPhone">Phone</label><input id="leadPhone" required placeholder="Enter phone number"></div>
+                <div class="form-group"><label for="leadCompany">Company</label><input id="leadCompany" placeholder="Enter company"></div>
+                <div class="form-group">
+                    <label for="leadSource">Lead Source</label>
+                    <select id="leadSource" required>
+                        <option value="">Select source</option><option>Website</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>Referral</option><option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="leadStatus">Status</label>
+                    <select id="leadStatus" required>
+                        <option>New</option><option>Contacted</option><option>Qualified</option><option>In Progress</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" id="cancelLead">Cancel</button>
+                    <button type="submit" class="primary-button">Save Lead</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="leads.js"></script>
+</body>
+</html>
