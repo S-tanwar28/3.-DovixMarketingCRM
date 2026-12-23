@@ -5,5 +5,11 @@
     "dovix_crm/wsgi.py": {
       "maxDuration": 60
     }
-  }
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "dovix_crm/wsgi.py"
+    }
+  ]
 }
