@@ -1,0 +1,368 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DovixMarketingCRM - AI-powered business growth platform">
+    <title>DovixMarketingCRM | Grow Your Business With AI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon">D</span>
+        <span>Dovix<span class="logo-light">MarketingCRM</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="/login/" class="login-btn">Login</a>
+        <a href="/signup/" class="btn btn-primary">Start Free Trial ↗</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">
+            <span class="live-dot"></span>
+            THE FUTURE OF BUSINESS GROWTH
+        </div>
+
+        <h1>Power Up Your Business <span>With AI</span></h1>
+
+        <p>
+            The AI-powered business operating system.
+            Capture, nurture and close more leads into bookings,
+            sales, reviews and repeat customers.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/signup/" class="btn btn-primary">Start 14 Day Free Trial →</a>
+            <a href="#features" class="btn btn-outline">Explore Features</a>
+        </div>
+
+        <div class="hero-note">
+            ✓ No credit card required &nbsp; ✓ Easy setup
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="glow"></div>
+        <div class="dashboard-preview">
+            <div class="preview-header">
+                <div class="preview-dots"><i></i><i></i><i></i></div>
+                <span>Dovix Dashboard</span>
+            </div>
+
+            <div class="preview-body">
+                <div class="preview-sidebar">
+                    <div class="side-active">▦ Overview</div>
+                    <div>♙ Contacts</div>
+                    <div>◈ Opportunities</div>
+                    <div>✉ Messages</div>
+                    <div>⚙ Settings</div>
+                </div>
+
+                <div class="preview-main">
+                    <h3>Business Overview</h3>
+                    <p class="muted">Welcome back! Here's your performance.</p>
+
+                    <div class="preview-stats">
+                        <div class="mini-card">
+                            <small>Total Leads</small>
+                            <strong>2,450</strong>
+                            <span>↑ 18.5%</span>
+                        </div>
+                        <div class="mini-card">
+                            <small>Revenue</small>
+                            <strong>$48.2K</strong>
+                            <span>↑ 12.8%</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h4>Growth Analytics</h4>
+                        <div class="chart">
+                            <div style="height:35%"></div>
+                            <div style="height:55%"></div>
+                            <div style="height:43%"></div>
+                            <div style="height:75%"></div>
+                            <div style="height:60%"></div>
+                            <div style="height:90%"></div>
+                            <div style="height:80%"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Mon</span><span>Tue</span><span>Wed</span>
+                            <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-card">
+            <span>✦</span>
+            <div>
+                <strong>AI Automation</strong>
+                <small>Your business is growing!</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="section-container stats-grid">
+        <div><strong>7M+</strong><span>Leads Generated</span></div>
+        <div><strong>179M</strong><span>Appointments Booked</span></div>
+        <div><strong>7.3B</strong><span>AI Voice Calls</span></div>
+        <div><strong>$5.2B+</strong><span>Sales Facilitated</span></div>
+    </div>
+</section>
+
+<section class="intro-section" id="about">
+    <div class="section-heading">
+        <span class="eyebrow">ONE PLATFORM. ENDLESS GROWTH.</span>
+        <h2>We're In The Business Of<br><span>Helping You Grow</span></h2>
+        <p>Everything your business needs to attract customers, manage relationships and grow revenue in one place.</p>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="section-heading">
+        <span class="eyebrow">POWERFUL FEATURES</span>
+        <h2>Your All-In-One Solution<br>For Business Growth</h2>
+        <p>All the tools you need in one AI-powered platform.</p>
+    </div>
+
+    <div class="feature-tabs">
+        <button class="tab active" data-tab="capture">Capture</button>
+        <button class="tab" data-tab="nurture">Nurture</button>
+        <button class="tab" data-tab="close">Close</button>
+        <button class="tab" data-tab="evangelize">Evangelize</button>
+        <button class="tab" data-tab="reactivate">Reactivate</button>
+    </div>
+
+    <div class="feature-content">
+        <div class="feature-info">
+            <span class="feature-number">01 / BUSINESS GROWTH</span>
+            <h3 id="featureTitle">Get More Leads In The Door</h3>
+            <p id="featureDescription">Attract the right people, turn interest into leads and keep your business pipeline full.</p>
+            <ul id="featureList">
+                <li>CRM & Contact Management</li>
+                <li>AI Voice Calls</li>
+                <li>Websites & Landing Pages</li>
+                <li>Forms, Surveys & Quizzes</li>
+                <li>Social Media Planner</li>
+            </ul>
+            <a href="/signup/" class="btn btn-primary">Explore Platform →</a>
+        </div>
+
+        <div class="feature-visual">
+            <div class="feature-art">
+                <div class="art-circle">✦</div>
+                <div class="art-card">
+                    <span>✉</span>
+                    <h3 id="featureVisualTitle">Lead Generation</h3>
+                    <p>Smart tools for smarter business growth.</p>
+                    <div class="art-line"></div>
+                    <div class="art-line short"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="benefits-section" id="solutions">
+    <div class="section-heading">
+        <span class="eyebrow">WHY DOVIX</span>
+        <h2>Everything Your Business<br><span>Needs To Scale</span></h2>
+    </div>
+
+    <div class="benefits-grid">
+        <article class="benefit-card">
+            <div class="benefit-icon">▦</div>
+            <h3>All-In-One Platform</h3>
+            <p>Manage your entire business from a single powerful platform.</p>
+        </article>
+        <article class="benefit-card">
+            <div class="benefit-icon">✦</div>
+            <h3>AI At The Foundation</h3>
+            <p>Use intelligent automation to save time and improve customer experiences.</p>
+        </article>
+        <article class="benefit-card">
+            <div class="benefit-icon">♧</div>
+            <h3>Built For Growth</h3>
+            <p>Tools designed to help entrepreneurs and agencies scale.</p>
+        </article>
+    </div>
+</section>
+
+<section class="testimonials-section">
+    <div class="section-heading">
+        <span class="eyebrow">CUSTOMER STORIES</span>
+        <h2>Businesses Grow Better<br><span>Together</span></h2>
+        <p>Discover how an all-in-one platform can simplify business growth.</p>
+    </div>
+
+    <div class="testimonial-grid">
+        <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"A powerful platform that makes managing customer relationships and marketing much easier."</p>
+            <div class="reviewer">
+                <div class="avatar">VM</div>
+                <div><strong>Vikram Malhotra</strong><small>Business Owner</small></div>
+            </div>
+        </article>
+        <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Automation has helped us spend less time on repetitive tasks and more time growing."</p>
+            <div class="reviewer">
+                <div class="avatar">PN</div>
+                <div><strong>Priya Nair</strong><small>Marketing Consultant</small></div>
+            </div>
+        </article>
+        <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Having our leads, communication and campaigns in one place makes work easier."</p>
+            <div class="reviewer">
+                <div class="avatar">RD</div>
+                <div><strong>Rohan Deshmukh</strong><small>Agency Founder</small></div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+    <div class="section-heading">
+        <span class="eyebrow">SIMPLE PRICING</span>
+        <h2>Choose Your Growth Plan</h2>
+        <p>Choose the right plan for your business.</p>
+    </div>
+
+    <div class="pricing-grid">
+        <article class="price-card">
+            <h3>Starter</h3>
+            <p>Perfect for freelancers and solo marketers.</p>
+            <div class="price">₹7,999 <small>/ month</small></div>
+            <a href="/signup/" class="btn btn-outline price-btn">Get Started</a>
+            <ul>
+                <li>✓ 3 Sub-Accounts</li>
+                <li>✓ Unlimited Contacts</li>
+                <li>✓ Unlimited Users</li>
+                <li>✓ Core CRM Features</li>
+                <li>✓ Customer Support</li>
+            </ul>
+        </article>
+
+        <article class="price-card featured-price">
+            <span class="popular-label">MOST POPULAR</span>
+            <h3>Founder</h3>
+            <p>Perfect for growing agencies and founders.</p>
+            <div class="price">₹41,999 <small>/ month</small></div>
+            <a href="/signup/" class="btn btn-primary price-btn">Get Started</a>
+            <ul>
+                <li>✓ Everything in Unlimited</li>
+                <li>✓ Exclusive Founder Features</li>
+                <li>✓ Rebilling With Markup</li>
+                <li>✓ Partner Network Access</li>
+                <li>✓ Advanced AI Features</li>
+            </ul>
+        </article>
+
+        <article class="price-card">
+            <h3>Unlimited</h3>
+            <p>Ideal for agencies and growing businesses.</p>
+            <div class="price">₹24,999 <small>/ month</small></div>
+            <a href="/signup/" class="btn btn-outline price-btn">Get Started</a>
+            <ul>
+                <li>✓ Unlimited Sub-Accounts</li>
+                <li>✓ User / Agent Reporting</li>
+                <li>✓ Basic API Access</li>
+                <li>✓ Rebilling Phone & Email</li>
+                <li>✓ Core CRM Features</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-content">
+        <span class="eyebrow">READY TO GROW?</span>
+        <h2>Make Your Business<br>Work Smarter With AI</h2>
+        <p>Bring your leads, marketing and customer relationships together.</p>
+        <a href="/signup/" class="btn btn-white">Start Your Free Trial →</a>
+    </div>
+</section>
+
+<section class="integrations-section">
+    <div class="section-heading">
+        <span class="eyebrow">CONNECTED BUSINESS</span>
+        <h2>Integrates With Your<br><span>Favorite Tools</span></h2>
+        <p>Bring your business tools together in one place.</p>
+    </div>
+    <div class="integration-list">
+        <span>Google</span>
+        <span>Meta</span>
+        <span>Stripe</span>
+        <span>WhatsApp</span>
+        <span>Calendars</span>
+        <span>Webhooks</span>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="/" class="logo">
+                <span class="logo-icon">D</span>
+                <span>Dovix<span class="logo-light">MarketingCRM</span></span>
+            </a>
+            <p>Your AI-powered business operating system. Capture, nurture and grow your business.</p>
+        </div>
+
+        <div>
+            <h4>Platform</h4>
+            <a href="#features">Features</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#pricing">Pricing</a>
+        </div>
+
+        <div>
+            <h4>Company</h4>
+            <a href="#about">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div>
+            <h4>Resources</h4>
+            <a href="#">Blog</a>
+            <a href="#">Help Center</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 DovixMarketingCRM. All Rights Reserved.</p>
+        <p>Designed for business growth.</p>
+    </div>
+</footer>
+
+<script src="{% static 'js/landing.js' %}"></script>
+</body>
+</html>
