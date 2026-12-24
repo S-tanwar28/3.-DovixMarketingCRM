@@ -1,9 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up | DovixMarketingCRM</title>
+    <title>Sign Up | ATS Marketing CRM</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -49,7 +50,7 @@
 </head>
 <body>
     <div class="signup-box">
-        <h2>DovixMarketingCRM</h2>
+        <h2><img src="{% static 'images/ats-logo.png' %}" alt="ATS Marketing CRM" style="width:38px;height:38px;object-fit:contain;"> ATS Marketing CRM</h2>
         <p>Create your account</p>
 
         {% if error %}
